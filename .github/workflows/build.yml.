@@ -9,431 +9,152 @@ jobs:
     steps:
       - name: Criar projeto
         run: |
-          cat > .gitignore <<'FIM_ARQ_0'
-          build/
-          .gradle/
-          *.iml
-          local.properties
-          FIM_ARQ_0
-          mkdir -p app
-          cat > app/build.gradle.kts <<'FIM_ARQ_1'
-          plugins {
-              id("com.android.application")
-              id("org.jetbrains.kotlin.android")
-              id("org.jetbrains.kotlin.plugin.compose")
-          }
-          android {
-              namespace = "com.ffturbo.app"
-              compileSdk = 34
-              defaultConfig {
-                  applicationId = "com.ffturbo.app"
-                  minSdk = 26
-                  targetSdk = 34
-                  versionCode = 1
-                  versionName = "1.0"
-              }
-              buildTypes { release { isMinifyEnabled = false } }
-              compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-              }
-              kotlinOptions { jvmTarget = "17" }
-              buildFeatures { compose = true }
-          }
-          dependencies {
-              implementation(platform("androidx.compose:compose-bom:2024.09.00"))
-              implementation("androidx.compose.ui:ui")
-              implementation("androidx.compose.foundation:foundation")
-              implementation("androidx.compose.material3:material3")
-              implementation("androidx.activity:activity-compose:1.9.2")
-              implementation("androidx.core:core-ktx:1.13.1")
-              implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
-              implementation("dev.rikka.shizuku:api:13.1.5")
-              implementation("dev.rikka.shizuku:provider:13.1.5")
-          }
-          FIM_ARQ_1
-          mkdir -p app/src/main
-          cat > app/src/main/AndroidManifest.xml <<'FIM_ARQ_2'
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
-              <application
-                  android:allowBackup="false"
-                  android:icon="@mipmap/ic_launcher"
-                  android:roundIcon="@mipmap/ic_launcher"
-                  android:label="@string/app_name"
-                  android:theme="@style/Theme.FFTurbo">
-                  <provider
-                      android:name="rikka.shizuku.ShizukuProvider"
-                      android:authorities="${applicationId}.shizuku"
-                      android:multiprocess="false"
-                      android:enabled="true"
-                      android:exported="true"
-                      android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
-                  <activity android:name=".MainActivity" android:exported="true">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
-          FIM_ARQ_2
-          mkdir -p app/src/main/java/com/ffturbo/app
-          cat > app/src/main/java/com/ffturbo/app/MainActivity.kt <<'FIM_ARQ_3'
-          package com.ffturbo.app
+          base64 -d > p.tar.xz <<'FIM'
+          /Td6WFoAAATm1rRGAgAhARYAAAB0L+Wj4Mf/HSVdABcLvBx9AZXAHUo+eRXCzCajYxw4W+/ImFc1
+          6xtebdv6ChIytlnGMoRh1hkGSrVAOa1WwTH96rQbREwld0ly03sRaHDMMNY3Dj91oWxYkKPYDB1C
+          gD4D6gEElGYrrrOPzfQYYGIA0oXQ3D7WhgoLyfcVq7T7X18SZ4jiLzH1yMGwS2rWMBmgmtDGsMk9
+          RAN01ahijf8XbO7Qeowmy7tfGwGS3rRqstKcVu+rjG4a8nT+jfXCjoG3/KHVJz7OOfYT/qOwSeOl
+          SLQS5LVebW/8R/nYMZDmrF9LbQ+XV6MyNcKg5MVUa9/GII3xird6xHD0xGQ2oKyZIg3MyrRm3SUy
+          k0rvoMk1By3MPXAtRcC+kXAuTChRUmyOpcHuZ1fy9I1qWBdndjz/pj/phAiQkWN0plhMR1qEV1jw
+          TO3aBOmQjU7PiLd/Y8t7Ye18rS+EYmWCP/wa4bfCIxghh0KBE6KroROhxKrBEP8lBV6/zLUrU2qZ
+          PyknNvWU9fY0f18mR4nqa140//sPJSCsj3FtoyT6CKgC5n8N//XWG7M/dfq5DoG3p2zANGml4Q6I
+          R7stEyC08lsXeDiQ6J3qtbH1SPMB+s+GmeGroizqkBWF3zkgNgkzMjDNfDNCE38UfsYUOSp4X0nS
+          bfgrnJJYBbwgsGWnWod6npG8kN/UN5MFRAMXtfNLiaxyow0DXCN2QomVq/UKSM7fYf+D0z4RHVeD
+          FDzPgI3bBelWGXMPwnd2910/WFS+BbwROuUo5MbMz9tfqF3Sa241AWFahRIVxY2mdQH/Sxoq6q+c
+          S56FgUpyX3x/bWDMS+UhXVN0C4yadIwsA/8wKGwtqJGAlTjjPLyKF5vf3XN1Qi20rTTOuu0oCoSG
+          G16driMQ4iEF3U3pYPbO709PVZ/lWInJYyAXaXjX9m8EvAxkK4mGL/CkWYCyBXw5QZd5KLZgvDJj
+          4hnDvDXvNUl3RcSUHPnCChTZfIvzG9f5KaFI1qGwiN7dgeqqOLt8uP82NO0n0/gaPROQrobyhXzd
+          e38JZRhgifZYJn3SXtTUHIg+VkWp1p6oDextOdGGXAHURaCp7ni0n/6k/4DkCLzCJwpnhr6pH9IC
+          gZ7Hx/SqBtVnoxfpDZqqLFp1mMr2DQHIxKGMNarFx1Q9znr9B8pchlbicRk1Wl2Mn6xJ0rivUnVI
+          Zmckgix2JC9Ew4Fj+fzJHsgUKDqdviKlU2Zc7ztTlWZLEIytwrLehJXCNP3yTYrDVWN5luMLtaSa
+          boCjQHQfWnhknbItWin/HkuWC6suKk/Em6OCeBdb9I4wrEEcpekx4EXUX4WHvKyKX/uEx+hLLNj2
+          GBeIU0lPigyvv+G8ECPp+/WpMco6kPjSND1FZOFcljASSFXhz7MG3WW/a2PTSPr0Sm64i7+rqhGP
+          rXK14lTzP46yexpN5AXSfhpmtrYsu3iq+eQK3VvvvlW8VhSYpsor7E6uT/LMTJ538Ob2tHmlgGov
+          yXy2B6A6jeogwcld6R3e0ayPFnyD7ciJOBR/21itv+WCuVuFVIA0VQ2iO7VUFjjmfI/wEKXvoK3O
+          lxSNmCXXZ+X4+TKR2FeZtM8apMdhQHZOP5H96/P1d91/l/Z+o07ZiqTd0i24hUwpXR77FMn6aA2q
+          eVVKtW7eBEeByv6wUa1I3WhH4u78NlSqDX2tmpbv/zWxTeH3sBqpPTRDK9zLpts2/9Uxz57SciUo
+          ybInQV9Rv2fqXiz7uK+MuzzYaze8yE8ZQ/FBcGDG61fwDBvCJzOQa4m5a5XEsVvyykSJMKB5vZs5
+          277W+kh3qBdyQuzlJcY47FNdOlaXBOTomBp7HV1JgVgV77u2ZSj4ZvLJoM5MPQxS+GHoFnm0FcfG
+          0J4VkLm770o3Re66KKB3hLSOz2N4Jl5DEIaJS20G4/XF+c2BwVoZzbsKK/x76cVM9k7wVRek0g4U
+          PyzlaRgc3sVm+TE1pF57KaZSa+dj/4aDOmUO1B69aLf9fiwGmlJVOJRLOc+ZKzN7i6yYD5UJ0oj+
+          a62h6vOEyvrwfL/o01nEPQebOZxK1vQMRX7ULE9QP8Bp451ZFuFfn3gy26OECo3zqqoX240Fug+3
+          /xIfZ6siGx3kdFo596r06Ttxactx9WGRzu0mLI4eaNb77Mzssn5oDfa/1kS226Sh6aIIO5zbqqvS
+          Xg0ExjBX6TmLwcqYubpYl7V4Fw2qACSdPFWdQ7Lx+fslEgHqRFsAq6F/qQF58BvlhoKbjrsVbW4o
+          n1pKPGSwL+YBp426IlVgn83/2g1aSwHOwuhXhL41JLKmfDAb6zDZCDW51uaO7XM9aZnWw4oebrDv
+          qbdiyDzeDihWutcE1e1SW+ccV5wHyrZ5Ea12KjXHb8ndaJxotNI8N08H2/petjBK3HXFSsLbk6jN
+          Q2IahITROUe+jYSOol9TZaRv0ntikdPHqEfbgMQhLQba5E+3uCostKHlx7htivQQAKvCuQhkCoeV
+          /Zjby4rud10iQZo4NUU9c4AI3oPVnen4XeMuLz14+X0uOINAiEX1DrPCM5W3+M6syjvGbHjnDQNL
+          19Nr2EuvUZiZ0gi9pVTuOXvzhbeWRRB2Y43gZziA6eg8aDzNGVXfktoGXaXbYITCl0sJg/0VJ528
+          4Tol2xxnqiYWBYSGF08jBwR/xLbQNqUA2v/gSZjd5FvfJiMSS6DnAOOlzqt2I6/Z1ldSkOZ31oSD
+          wfm5Q2+h+6uH95KX+lCzCZ0wWrYh0cyU2wvolgpuc/7cVOpQ8zH7lmGgvZ9BfwUMJ0nfa9aOPHTT
+          pdem6n5/8JhqaXYpIxnL7d8FiA7NtZRs180mlwe8JNTErV6z72c9Cvg4UNpvjEIRwtOIwvkmu8Zk
+          iXmdGb+GQCQhPSB8jhrGRW+x+xswxK1aFwQUhxp41BnW/+YNO1IeCcHp47lNpNfZo/xT4lzHb3gm
+          eifsEa3mQwKd4Z00ytEY0R2dvo8Xee697IyICrcmHtzQMkV01vCSsQackdMwp9CAgI5Uji33s+ZB
+          Xk0KOs0nU2MkSozyAJkpAZuMP0ZvKbtCoy0K5XQmgT2CyB4MmGCb7wBVO18bAlPmt9Ifildhiqk+
+          a4jgOMilOOYfq0VbvWmvCrszYBs/7CMTlH0CL+iar2K0DxrojRg1U3LPPYLs0DJOUeVHb3plVxag
+          LEPh0hhyRbcChjJUIVtYyZ/0R7nVp4vZdrpq10Zis0fH8OO1iF1Xr6etxE4Gsdn0N8q9/3lIC+7X
+          Ezwn/QxZFVt/9HgKl2V+phrk/5YXaKQ6WR7/BA6mqNf0fMkeGHWYH7dxLLAYiPbJqOyg2SW8INTb
+          AhnacHjIXzDtKtFZbkECAdd0lmSGiB/z3ECF865k1rO91xNnqmlgIWcb/9bzlC8rs+6t11aAhHF7
+          79c2ebe/GO1OY2SnrFpxn6/07hgh9NlvQcKiFf2Ts4Y6t85TYqOJQojZu+kFZ1CYhUzdwaSsE50+
+          YmpwnZnb3rKKyNU40jScfGs6Bb/rLURYx8s+4nSfoZrKQzBybauPvXSFg+JF6UmGPqMqArJMXJ6g
+          cj7dSJdokeCHnigMo9FCDbRT8WSxWQzd9e51VvuaJSWG0wdUt2jKCEP1+1/YXPruYAn+w9c0gfvw
+          hOd3Qb3BOdLX4Q/RkUCuEJhCPiR0DonFfS+R4ht9dk5xmySSvQRK7dgJdOXT2l7ia51iDUZw0g+j
+          ujqCZfAmO1KefECddQ1GnW8lSoV2eckNyJ7RtecmwEFHmEIgL3+ogvFHvHbxklPrHUlcK/B61rMO
+          R2z2/O8MJyaQjiQInVCowqUlEAxjBWqwExhFln/RvJSKYyd+xdu1JGlECETAB5H65q/Zx7iKygy8
+          ghXF0F3keLhrYxWGUaDSue4Z34+vzuvTVpc/zAAhNxXQ5XPDh6ZlCQMInm66SOl7TBvXCT2QHEcP
+          D4Rhb0BGxQp5VUNk3s33qLb+/nRoDbaDdAeeM7s2Hp23YBbNJTb4fyvZsd4Mt4uTko3wFQZMijAV
+          dt+PS9sxl18HdcEvAY/hf1ph/GERX6mgsuJ0HFOLslS116CFhezWabVigdGctLZa9gxP+NOePkJ+
+          HTDbKqemmugbjRnMc7WpY+nFv6iQUsP4F6YUU6+jxDsMYQvN9vOohNj6xnr5314lT0JH4BPIzyv3
+          nx/CTdDIaIJc6yx7wGNV1ZxXz3jZraSbCsTkN5GDo7S+zH84IvBj8wsJwB8zrOaU5xtAgx8pF/av
+          lktCKGti7hBKWQEDPRVFAcsxPmkRlYOpeoDP0Pw0A3JhfedkRWhYVx5ilNkA0BBnchdCwLN8fdGF
+          VHf8BdkI5V1irgK8J5OVKhLcYB70QyUBItc5WDXFsAB5UYB52t7AJg3b8mILqOJFT+zLm0v640IP
+          7iBLUEfjhtygRDVeBulcYWOU+CcMv/OSkVbBAXrSzOnArZuV/FKlZTJ94YqMjx+TEBTAjLw7peBJ
+          qRA6blwxV8e3qypH2xIfHfAiVr0800Oa9L+aZSV8rWCdQybhqZMcJ8YjHsWNwBFLcUWMH3Z9rom7
+          /xVCQJe6gnYXHBZ5HstZQgLnkASYSqxLH4AWiyDRXn/poTq2Ebke05PRcEGD9g4uQF3eR03Izhy7
+          ZVa9Wlaxxbw6ugqckjzeGbgoVqDYD4Bq1NOSiCoMQfO6mnSXIrZJkQGCWer+p6v3QukReynUJ1zB
+          nCIkpPZ6uAMrfGKpCCZjr5gWyRp9Q6dy/1RyHLFtGXHAPBGAXX+aG2CHyUc15JO93nuI2kwWzMNo
+          X1EzBvGiY8TIIJ4ex7EYm/n9PazF3uDCWjA9GOaqz7cYog9uvXNcXNdITMeyPmXu3kvRX5L8Zbsa
+          vTlntDiFuWEoqgREflvlyCIozG9eoaNAaUSF63T7Uewht724/x6NAC7S6Y/5o8y/O0RSzGZR1o1w
+          7SP6VH3xH1Tlfv9Cw4sfYmr/2cYyuZLEB0lGd2dCHc3tZQuYNiPVBCJKOrwdjs7Z0G5YDx/mslxj
+          chsp0blcqBHHAF5DMMfcPvH0PjqX2ofPixw6vLO1gDkfXMXTNrSlP3vr/DaAQJ02FuonA189jwcp
+          MMqa1wfHyVf6os120vhimQ3opvt4aMYFUJlf+lAJJGWEu5bTEbDxXSsnh+UnCDVWgJqyXePxA4kf
+          WN5W5eCIzSPs6vI6jYjBuhYjVYluPSRT6A0D+OOJJjAWdkVaSm7QvR+GYQ4HlyPPqRw5lssbjqtN
+          7248liLXEyTNBS6MzpjxAgVaxNamOBhlKKxaew4DZHUD8vHBJghGOcFPqM1CeI557du4at15NgrT
+          EtAIl6SuxoAcFzM0JTjEuejR10vDxhQ7tsS6njVO16FrzeDeHhCEEH7iOMDqlC6yP2LUAvQn0C/V
+          3DWQeFPQiwg/tfuDQtxMVHhVLeC9coGSmN1S+dewptD4n1AQA5FbqSB5+TMD2h+BU0t9u0EAPsSK
+          r1GaAf9BSlC+1nitLwcbyVbCNBXJCaAZgRVk6kV5fycR+MZOJWWcPiINWUJHe9XaTXvFHFXuGQIb
+          w0gyr19gOUZkF/6Wc4KCFP/FrPa3lZ0bgyhmOHqziG0MNevkt/sFXO0XUV7DFJ9Qr46gRDVCXGHI
+          xlTriS7WdZx6qXUUUUgIs5SwqudnXpQHRYnonfVOv7LhDvMp9/jG9JL4v3scU5kSoOo16Fl4yG/q
+          /DWMT23hG4NF/gfi9XPynSXubfFOXr/oafhVN9XSqU1pnFnTh9J4hFBw7zVAI4nLxIsIvCVDe8Cn
+          UEAhcpwl7qFnwd3b2AlgSzip3eo34r0Ani+jBsc6/GTgaWxDvpd27zBczClF/R/n+MVfWkMO8rKs
+          KUxoY5obxPYPTroo+Ux783zG1xdnemf6LLsDGlQBWg3xM2Czmp65MF5Fif8fskilRUGA1xx9F6qw
+          eNHGHauy5ceIuZZqMt6CsjgncUYtjCYXlUlS5b5I+ktSRpPPt9WBnYLsXa5wTIGJlfkv7I9steK6
+          /KxB9MagA59qgZ7oluP1FBlQ7RBBkJObRynAIIFHbilZAKJJiibTvIijHpNrp3mZyQWgWTBxZNwQ
+          SFbaYvPXLVleqBgLkDPQehP9MN8EiK1qvOy8kNQIsr68UemDwCHxna8bu6Xl4mUBJf9wOyZCem5U
+          Ru7NN1p0pQrIbpJyDERJUlVreH0Y/S5bBSRUzqDnGaKTQRWZLU/c+mmZHaAi1Pq5mvXIoXeuLVbn
+          WtfgWbpY6TsEr071pj4/zcAO/eK8zTmW4DvSMilHxGGttGsmmEHLtUzsQtoJAAixxBlon8qiI0ZE
+          0HVUpqiDBwVcjZfNTl8Tnn5CoZJ0P/YxuVeNC8d0tI7ghIKCZI3jR34LsfPfOd726Q33Z+xMxXk2
+          mhqoSCq4a7Tg73ID62AF258cqQwRwT1Px2S5aECct7BvoL1yXQKTym4AFm/PGdfbsiKEAMp5l4Hj
+          75NPYicUgL9qGSmw1GYfQn0dD0zpniCjJREENAu/3SQRjDxlBllvTaLmM3nojNG6iIdr6nb/eJNc
+          eY/0ojo4pT4Rob+4XE/bYYrkaaZEn/7xQQ/OVsEbNxj2s2Jjouj40sYYNcPcvgMbSdX5oRZBSrQP
+          DwTLN5O/2ujFzx0rnWCyIzXjqQvaQrw0wQH98gxF4ikOjsiAft5i/B9h5CoOJngbpHBTsD8PWhGg
+          xEIQHgcUtOKiOs7/Qvsw/iv5fkO7zxJzu9gQp+jUA3J8H4iCcrhVgVTVk2yzbap9UJ+DVTq243jA
+          j6ii6LAmLGGFxYF9PnDdYNafu50M+F5I2aD0mIPvnbJlgoY4ZoPW3f0nPe5/YJ/Q4eMlTR1Bnkow
+          InAE+sOakzJ66hMIJY3h5din0H1pbDu1Bz36dLpgPLjRprG8ZI8ti/NLCx0FaMVhHnKLtRTZ9q4E
+          ljFZojTELhtuppm020Rr873CmFuCzMsmZQ4MgXjwzi6yvPCsxEZNIvQbLxf1JaSlc7gWpjNTzwZJ
+          YdsMli0RICyQrWfNXN++Si4accTRViWbYPolE5onBlBXNkIS9KO8F15MoiuIxAUKKqYLZWDQRUYc
+          ZmuGA2owd4wa/xc5tv2uLW6VUrCfGWJGKAJzDxU1aYHaVuZBwmfqNUnLwI862pg7y5OAN1sQT656
+          l0u+tkjAU+jK1h/zsM7xxdN9ZkSsBzdhYq7kf6cTN3nYPplKaOVt7tEc2t94AVpeTqd+XzsBwThx
+          Ng8W/ukoKQj3AsUWFxFiFpRIbMTBQVUBPlUDP95XYPhyMn67gvjXEAG9ovG1hlGq6eZMHGdeZ+CX
+          rjAQQjXvhJT9c0BUS8CskJGaeYJto/dZn5Ix0xDEA75v5crgVZBBM4Ls2b7p+ame3GDMtcM/oNOA
+          sj3Tfg+tXdSQhNEkBUjSR6qwLFNUuwKTQtvZEl2YFn+YGa9KJ7x7paciZ1iTTaogEny043jdo9aE
+          4QQQ07kjjHI73u9y9P6Q8gVbEQRf0mnMSW1oJ0q49niswd6jQE2Q7yFIsEb/H/aynKHzXgwgML2Q
+          3L4wnY/A5X9w8hAB2r8xxWwL3tYWnxMU9/3tO8AHqmqf+YU+nJM+4fEJ+III//I+vUiKfqYa4nf0
+          RZlDWdDWKyeSoHxnNCAknojQUBxbnNzFrWY8wvFO5F8E7LUMAnRUAHo/3jYRpiSlg70EAoZTWNSz
+          CgOpQ3MnAufdtLvyuw6ngIWEin9gL3Ncgc1U7aZ/SBEslwdVh8rE1xut56US5Tml7ZOfdEQVTppV
+          Mtr0IdStjNnjDqVdUHYi6ATIb4JgCv50OSQNBxCPzZO61MpIIu+IbR8hHJ6iU1687l6scSAyD5/F
+          ebKPZD9Y/I7SYfAWO9BnDjlobi29oaEFApCL7rSHmVPJNcVAKqzlU+oRpaY4eWllI8+7w8DmsOI3
+          GBf+XHra7S+EadTVdSPdx4pe+If0mf8IZPzc1sdbB4fWHu0s9wbxxB7VTv/DLJ3px7Oq/pPAajB5
+          yL6x017IszGf7GK39hFmm+hxoE1zZLY4ahaJkYqpYJGmadOdPSgRDLtAlaoWAlPEdSfqzAv1QLWw
+          CpPtN0r6BK4w1odcuARQ0UWjhScENpW1nyRt/DVSa5Q4a2EYsl85NdRhyJOcQymPonSJCFvNZa+A
+          NxWgR9vxC8/91Yoar0NZBL2UoSxtkPFAd3/T6xKVvwul3SkaA45L1MIm0Ir9QEQf+wvvd6ubwq//
+          U5jTOS5KJDA94EaRmEkXavHF6GkmHa3dYfa5QKBOm6wT1Ywy6JGUb7k7mjz42q5eZWhhwOknmqic
+          l6adz6mmwf6tzv8sfs73+jEgRbEknZpNmxM6mmsx0ZPtiYcn9rippPp7JYjeqzFTZ5iyqBpHhHuK
+          IYdgVfy1K2xUqahO52YIqzHcsbrZQbnM0D+UANcXAQUIU6goY2xrGZo3HQhK+0TW8TFj4ayQLtMv
+          GCPPqYzBjEFTCTeNdmGRAySDX+71visQX4DWUcv1DVScTsXySgzB5DqzU+cWeO6iaPxBwYUzNmah
+          6IvuNYL1MCcUsbT99BSO51ZxD+RZx7x/VbWUL/glqHu7kJc68QBd089OFV+clz3EkkvsBvm02KSr
+          iSiYin2++0VSt0dwNfYED/SE/O3S+ACDduhu4zNA8ATaEBjWlRBz0VhWeqEiqik1fJcT1raj0UhY
+          jqhYLuyxoyC1ss7PaO2oxR21a8eJFQAbcVmlQkCExhW46R06T3NEgeILR4BKch3wyWeN3Z3QGh+f
+          6QKJrtRRzCqrQ16md0Zlhst39H/2Ckt8J/SqlYUFaqPCodQFvQnaabKRQm/X+I/sPkoMZnYfObWP
+          BklkwRG8Hb+dLbikXYly1/8srDnpYxbJWPABa5HU15aHgd7I4yZQi7QIiO00d6A33RjgxQ1TgYc/
+          YwqyZSH6O9TcM4dNra0jsQgOHmkdwc825nwOgrAqFYMCY8t+6kqEnbRGpflylog35MPm2gJEglj1
+          aEdl79xf6xPvs3vuinWE2TdkLfag7pIC6nw6iqBoSIswsGSUVTmR1wBzrIn8QzSWuf8ILyBnQ1UU
+          z26rE3TbW6DlYoYPItakjMXJ95GPmJ50x3oXvscSJS+3bwa6LltFvnUAsjhwGsgdpJww5AF0AcOt
+          Pwn/0ywTXsFr5dRF+utAr0gwVb/hTM3KWFnXuCZW2MuViZQCKuu8Lsw9S7TRdZ0WTRfjSI4jrr7A
+          2cBbG7azNlEjxCY9o7wpr3VXQ/sKzF/LXVps2/3XL1I06zaPugDmojLraHzc8ZynftbfFoZLgFns
+          dYtjZ5O/b8jbkUKoAjt6tN/DDZ3sldOPiomB7K3PyEK1k5aXHbMtnscFI1l+xf9rCZNmIsz+YKo2
+          8zjD0UOejpPIESJu+D1YcuBrtY7V7UJtiqa2ouLY+D1yiWW+9qYLqy3vy/AKBLl/KQd2eQytYsXX
+          hhCepL6vWhUDnQwvpW32JzCmaFvpE5bTQJfshFwacr/3hFwr2GSIBX7fObsH9QRiPexXabHH7rZM
+          /mPbbnC8Z+Im06np6mDQQTadvnS2i7RGGPopwxGgLsHJ3+wW6ua2z0wHXDV6I339vDgfTleAbIS8
+          gPkxFmX0i3HTSgHujQ6Vg087+mrkih2VuTTqpoXB/ROS2PpJZ7zFAEZYvwC413J+eQ5k1bFNiEW8
+          VY2vlYeUeQPw1flT2fT4RQJu7hVGIGbNU0mGA4Dk+qtK/7TZZhtow9Jw39hNuElr286KzDPCCAGL
+          s0JXF4XuKtKFLQBUVZQVd/W2gTicSbtwM16dMbBXvJbhqKSQ2GorqNkz/ceIaXCfuJ3w8YTALZl/
+          Kz0/roqfv4GiMHUT2rzneAsH5eZLjxOFPKtcNbueORfDWt0D6x36pTRk9iun3EJBaIdeZ7YgMjV+
+          Qkt3FgOXnYBhgxNkoJix2DUKmLEcUeV7qDAhDvhmtsJKxRl4BOM0jSx2JK4e+iJ1VemW6heExBht
+          YxBG+w6xcUHWec7mr6+UxIbtC9VE1wmxGgAAAABuMNls/NiBPAABwTqAkAMA4+QXybHEZ/sCAAAA
+          AARZWg==
+          FIM
+          tar -xJf p.tar.xz
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FFTurbo-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
 
-          import android.graphics.Color as AColor
-          import android.os.Bundle
-          import androidx.activity.ComponentActivity
-          import androidx.activity.SystemBarStyle
-          import androidx.activity.compose.setContent
-          import androidx.activity.enableEdgeToEdge
-          import androidx.compose.foundation.layout.Box
-          import androidx.compose.foundation.layout.padding
-          import androidx.compose.foundation.layout.statusBarsPadding
-          import androidx.compose.material.icons.Icons
-          import androidx.compose.material.icons.filled.Home
-          import androidx.compose.material.icons.filled.Menu
-          import androidx.compose.material.icons.filled.Settings
-          import androidx.compose.material3.Icon
-          import androidx.compose.material3.MaterialTheme
-          import androidx.compose.material3.NavigationBar
-          import androidx.compose.material3.NavigationBarItem
-          import androidx.compose.material3.Scaffold
-          import androidx.compose.material3.Text
-          import androidx.compose.material3.darkColorScheme
-          import androidx.compose.runtime.Composable
-          import androidx.compose.runtime.LaunchedEffect
-          import androidx.compose.runtime.getValue
-          import androidx.compose.runtime.mutableIntStateOf
-          import androidx.compose.runtime.mutableStateOf
-          import androidx.compose.runtime.remember
-          import androidx.compose.runtime.setValue
-          import androidx.compose.ui.Modifier
-          import androidx.compose.ui.graphics.Color
-          import kotlinx.coroutines.Dispatchers
-          import kotlinx.coroutines.delay
-          import kotlinx.coroutines.withContext
-
-          class MainActivity : ComponentActivity() {
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  enableEdgeToEdge(
-                      statusBarStyle = SystemBarStyle.dark(AColor.TRANSPARENT),
-                      navigationBarStyle = SystemBarStyle.dark(AColor.TRANSPARENT)
-                  )
-                  val opt = Optimizer(applicationContext)
-                  setContent { FFTurboTheme { Root(opt) } }
-              }
-          }
-
-          @Composable
-          fun FFTurboTheme(content: @Composable () -> Unit) {
-              MaterialTheme(
-                  colorScheme = darkColorScheme(
-                      primary = Color(0xFFFF6A00),
-                      onPrimary = Color.Black,
-                      secondary = Color(0xFFFFB074),
-                      background = Color(0xFF0E0E10),
-                      surface = Color(0xFF17171A),
-                      surfaceVariant = Color(0xFF222226),
-                      onBackground = Color.White,
-                      onSurface = Color.White,
-                      onSurfaceVariant = Color(0xFFB8B8C0)
-                  ),
-                  content = content
-              )
-          }
-
-          @Composable
-          fun Root(opt: Optimizer) {
-              var tab by remember { mutableIntStateOf(0) }
-              var state by remember { mutableStateOf(Sh.State.NOT_RUNNING) }
-              LaunchedEffect(Unit) {
-                  while (true) {
-                      state = withContext(Dispatchers.IO) { Sh.state() }
-                      delay(1500)
-                  }
-              }
-              Scaffold(
-                  containerColor = MaterialTheme.colorScheme.background,
-                  bottomBar = {
-                      NavigationBar {
-                          NavigationBarItem(
-                              selected = tab == 0, onClick = { tab = 0 },
-                              icon = { Icon(Icons.Filled.Home, contentDescription = null) },
-                              label = { Text("Início") }
-                          )
-                          NavigationBarItem(
-                              selected = tab == 1, onClick = { tab = 1 },
-                              icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
-                              label = { Text("Ajustes") }
-                          )
-                          NavigationBarItem(
-                              selected = tab == 2, onClick = { tab = 2 },
-                              icon = { Icon(Icons.Filled.Menu, contentDescription = null) },
-                              label = { Text("Apps") }
-                          )
-                      }
-                  }
-              ) { pad ->
-                  Box(Modifier.padding(pad).statusBarsPadding()) {
-                      when (tab) {
-                          0 -> HomeScreen(opt, state)
-                          1 -> TweaksScreen(opt, state == Sh.State.READY)
-                          else -> AppsScreen(opt)
-                      }
-                  }
-              }
-          }
-          FIM_ARQ_3
-          mkdir -p app/src/main/java/com/ffturbo/app
-          cat > app/src/main/java/com/ffturbo/app/Optimizer.kt <<'FIM_ARQ_4'
-          package com.ffturbo.app
-
-          import android.app.ActivityManager
-          import android.content.Context
-          import android.content.Intent
-          import android.content.IntentFilter
-          import android.content.pm.ApplicationInfo
-          import android.content.pm.PackageManager
-          import android.os.BatteryManager
-          import android.os.Environment
-          import android.os.StatFs
-          import android.provider.Settings
-
-          data class Tweak(
-              val id: String,
-              val title: String,
-              val desc: String,
-              val entries: List<Triple<String, String, String>>
-          )
-
-          val TWEAKS = listOf(
-              Tweak(
-                  "anim", "Animações mais rápidas",
-                  "Reduz as animações do sistema para 0,5x. A interface fica mais ágil.",
-                  listOf(
-                      Triple("global", "window_animation_scale", "0.5"),
-                      Triple("global", "transition_animation_scale", "0.5"),
-                      Triple("global", "animator_duration_scale", "0.5")
-                  )
-              ),
-              Tweak(
-                  "touch", "Resposta de toque",
-                  "Diminui o tempo de pressionar e segurar de 400 ms para 250 ms.",
-                  listOf(Triple("secure", "long_press_timeout", "250"))
-              ),
-              Tweak(
-                  "battery", "Desligar economia de bateria",
-                  "Evita que o modo de economia limite o desempenho durante o jogo.",
-                  listOf(Triple("global", "low_power", "0"))
-              ),
-              Tweak(
-                  "dnd", "Não perturbe",
-                  "Só deixa passar notificações prioritárias, para nada interromper a partida.",
-                  emptyList()
-              )
-          )
-
-          class Optimizer(private val ctx: Context) {
-              data class AppItem(val pkg: String, val label: String)
-              data class BoostResult(val killed: Int, val freedMb: Long)
-
-              companion object {
-                  val FF_PACKAGES = listOf("com.dts.freefireth", "com.dts.freefiremax")
-                  const val SHIZUKU_PKG = "moe.shizuku.privileged.api"
-              }
-
-              private val prefs = ctx.getSharedPreferences("ffturbo", Context.MODE_PRIVATE)
-              private val pm: PackageManager = ctx.packageManager
-
-              // ---------- Informações ----------
-              fun ram(): Pair<Long, Long> {
-                  val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-                  val mi = ActivityManager.MemoryInfo()
-                  am.getMemoryInfo(mi)
-                  return Pair(mi.totalMem - mi.availMem, mi.totalMem)
-              }
-
-              fun storage(): Pair<Long, Long> {
-                  val s = StatFs(Environment.getDataDirectory().path)
-                  return Pair(s.totalBytes - s.availableBytes, s.totalBytes)
-              }
-
-              fun batteryTemp(): Float {
-                  val i = ctx.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
-                  return (i?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0) / 10f
-              }
-
-              // ---------- Jogo ----------
-              private fun isInstalled(p: String) = try { pm.getPackageInfo(p, 0); true } catch (e: Exception) { false }
-              fun gamePackage(): String? = FF_PACKAGES.firstOrNull { isInstalled(it) }
-
-              fun launchGame(): Boolean {
-                  val p = gamePackage() ?: return false
-                  val i = pm.getLaunchIntentForPackage(p) ?: return false
-                  i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                  ctx.startActivity(i)
-                  return true
-              }
-
-              fun openShizuku(): Boolean {
-                  val i = pm.getLaunchIntentForPackage(SHIZUKU_PKG) ?: return false
-                  i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                  ctx.startActivity(i)
-                  return true
-              }
-
-              // ---------- Apps protegidos ----------
-              fun userApps(): List<AppItem> =
-                  pm.getInstalledApplications(0)
-                      .filter { (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 && it.packageName != ctx.packageName }
-                      .map { AppItem(it.packageName, pm.getApplicationLabel(it).toString()) }
-                      .sortedBy { it.label.lowercase() }
-
-              fun protectedSet(): Set<String> = prefs.getStringSet("protected", emptySet()) ?: emptySet()
-
-              fun setProtected(pkg: String, on: Boolean) {
-                  val s = protectedSet().toMutableSet()
-                  if (on) s.add(pkg) else s.remove(pkg)
-                  prefs.edit().putStringSet("protected", s).apply()
-              }
-
-              var trimCache: Boolean
-                  get() = prefs.getBoolean("trim", true)
-                  set(v) { prefs.edit().putBoolean("trim", v).apply() }
-
-              private fun launcherPkg(): String? =
-                  pm.resolveActivity(
-                      Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
-                      PackageManager.MATCH_DEFAULT_ONLY
-                  )?.activityInfo?.packageName
-
-              private fun imePkg(): String? =
-                  Settings.Secure.getString(ctx.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')
-
-              // ---------- Turbo ----------
-              fun boost(): BoostResult {
-                  val before = ram().first
-                  val keep = mutableSetOf(ctx.packageName, SHIZUKU_PKG)
-                  keep.addAll(FF_PACKAGES)
-                  keep.addAll(protectedSet())
-                  launcherPkg()?.let { keep.add(it) }
-                  imePkg()?.let { keep.add(it) }
-
-                  val running = Sh.run("ps -A -o NAME").lines().map { it.substringBefore(':').trim() }.toSet()
-                  val targets = userApps().map { it.pkg }.filter { it in running && it !in keep }
-                  if (targets.isNotEmpty()) Sh.run(targets.joinToString("; ") { "am force-stop $it" })
-                  if (trimCache) Sh.run("pm trim-caches 9999999999")
-                  Thread.sleep(800)
-                  val after = ram().first
-                  return BoostResult(targets.size, ((before - after) / 1048576L).coerceAtLeast(0))
-              }
-
-              // ---------- Ajustes (com backup do valor original) ----------
-              fun isOn(id: String) = prefs.getBoolean("on_$id", false)
-
-              fun enable(t: Tweak) {
-                  if (t.id == "dnd") {
-                      Sh.run("cmd notification set_dnd priority")
-                  } else {
-                      for ((ns, key, v) in t.entries) {
-                          val k = "orig_${ns}_$key"
-                          if (!prefs.contains(k)) {
-                              prefs.edit().putString(k, Sh.run("settings get $ns $key").trim()).apply()
-                          }
-                          Sh.run("settings put $ns $key $v")
-                      }
-                  }
-                  prefs.edit().putBoolean("on_${t.id}", true).apply()
-              }
-
-              fun disable(t: Tweak) {
-                  if (t.id == "dnd") {
-                      Sh.run("cmd notification set_dnd off")
-                  } else {
-                      for ((ns, key, _) in t.entries) {
-                          val k = "orig_${ns}_$key"
-                          val o = prefs.getString(k, null) ?: continue
-                          if (o == "null" || o.isEmpty() || o.startsWith("ERRO")) {
-                              Sh.run("settings delete $ns $key")
-                          } else {
-                              Sh.run("settings put $ns $key $o")
-                          }
-                          prefs.edit().remove(k).apply()
-                      }
-                  }
-                  prefs.edit().putBoolean("on_${t.id}", false).apply()
-              }
-
-              fun restoreAll() {
-                  TWEAKS.filter { isOn(it.id) }.forEach { disable(it) }
-              }
-          }
-          FIM_ARQ_4
-          mkdir -p app/src/main/java/com/ffturbo/app
-          cat > app/src/main/java/com/ffturbo/app/Screens.kt <<'FIM_ARQ_5'
-          package com.ffturbo.app
-
-          import androidx.compose.foundation.layout.Arrangement
-          import androidx.compose.foundation.layout.Column
-          import androidx.compose.foundation.layout.ColumnScope
-          import androidx.compose.foundation.layout.Row
-          import androidx.compose.foundation.layout.fillMaxSize
-          import androidx.compose.foundation.layout.fillMaxWidth
-          import androidx.compose.foundation.layout.height
-          import androidx.compose.foundation.layout.padding
-          import androidx.compose.foundation.lazy.LazyColumn
-          import androidx.compose.foundation.lazy.items
-          import androidx.compose.foundation.rememberScrollState
-          import androidx.compose.foundation.verticalScroll
-          import androidx.compose.material3.Button
-          import androidx.compose.material3.Card
-          import androidx.compose.material3.CardDefaults
-          import androidx.compose.material3.CircularProgressIndicator
-          import androidx.compose.material3.LinearProgressIndicator
-          import androidx.compose.material3.MaterialTheme
-          import androidx.compose.material3.OutlinedButton
-          import androidx.compose.material3.Switch
-          import androidx.compose.material3.Text
-          import androidx.compose.runtime.Composable
-          import androidx.compose.runtime.LaunchedEffect
-          import androidx.compose.runtime.getValue
-          import androidx.compose.runtime.mutableStateListOf
-          import androidx.compose.runtime.mutableStateMapOf
-          import androidx.compose.runtime.mutableStateOf
-          import androidx.compose.runtime.remember
-          import androidx.compose.runtime.rememberCoroutineScope
-          import androidx.compose.runtime.setValue
-          import androidx.compose.ui.Alignment
-          import androidx.compose.ui.Modifier
-          import androidx.compose.ui.text.font.FontWeight
-          import androidx.compose.ui.unit.dp
-          import androidx.compose.ui.unit.sp
-          import kotlinx.coroutines.Dispatchers
-          import kotlinx.coroutines.delay
-          import kotlinx.coroutines.launch
-          import kotlinx.coroutines.withContext
-
-          private fun gb(b: Long) = String.format("%.1f", b / 1073741824.0)
-
-          @Composable
-          fun Box2(content: @Composable ColumnScope.() -> Unit) {
-              Card(
-                  colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                  modifier = Modifier.fillMaxWidth()
-              ) {
-                  Column(Modifier.padding(16.dp), content = content)
-              }
-          }
-
-          @Composable
-          fun HomeScreen(opt: Optimizer, state: Sh.State) {
-              val scope = rememberCoroutineScope()
-              var ram by remember { mutableStateOf(opt.ram()) }
-              var disk by remember { mutableStateOf(opt.storage()) }
-              var temp by remember { mutableStateOf(opt.batteryTemp()) }
-              var busy by remember { mutableStateOf(false) }
-              var msg by 
